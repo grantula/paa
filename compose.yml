@@ -1,0 +1,17 @@
+services:
+  personal_audio_archiver:
+    build: .
+    container_name: personal-audio-archiver
+    volumes:
+      # - ./qobuz_dl:/app/qobuz_dl
+      # - ./data:/app/data
+      - ./:/app
+    networks:
+      - arr-net
+    env_file:
+      - .env
+    command: python main.py
+
+networks:
+  arr-net:
+    external: true

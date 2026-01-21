@@ -2,3 +2,6 @@
 !.env.example
 venv/
 pylast.html
+data/*
+!data/.gitkeep
+qobuz_dl/

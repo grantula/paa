@@ -1,0 +1,20 @@
+services:
+  personal_audio_archiver:
+    build: .
+    container_name: personal-audio-archiver
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - /share/Music/qobuz_dl:/app/qobuz_dl
+      - ./:/app
+    networks:
+      - arr-net
+    environment:
+      - DOWNLOAD_TOP_LIMIT=1000
+    env_file:
+      - .env
+    command: python main.py
+
+networks:
+  arr-net:
+    external: true
